@@ -4,7 +4,7 @@ Study notes and practice for **Rutgers CS 416 (Operating Systems Design), Fall 2
 
 > **Heads up:** this is unofficial, student-made material, not from the course staff. It may contain mistakes, so check anything important against the slides, the textbook (OSTEP), or Piazza. Lecture slides and exam material belong to the course staff.
 
-## 🎯 Studying for the final? Start here
+## Studying for the final? Start here
 
 The final covers **Lecture 14 (paging) and Lectures 15 to 23**: paging and TLBs, smaller page tables, swapping and page faults, page replacement, file systems and inodes, directories and allocation, crash consistency and fsck, journaling, and log-structured file systems.
 
@@ -16,7 +16,7 @@ The final covers **Lecture 14 (paging) and Lectures 15 to 23**: paging and TLBs,
 
 Reviewing the first half instead? Use [`notebooks/00_Midterm_Exam_Start_Here.ipynb`](notebooks/00_Midterm_Exam_Start_Here.ipynb) (Lectures 1 to 14) and [`Midterm_Practice.ipynb`](notebooks/practice/Midterm_Practice.ipynb) (Quizzes 1 to 6).
 
-## 📂 What's in here
+## What's in here
 
 | Folder | What you'll find |
 |---|---|
@@ -53,7 +53,7 @@ notebooks/
 | L11 | Condition variables and semaphores | L22 | Journaling |
 | | | L23 | Log-structured file system |
 
-## ▶️ Using the notebooks
+## Using the notebooks
 
 **Just reading?** GitHub renders notebooks in the browser, so you can click any `.ipynb` file and read it without installing anything. Interactive bits (flashcards, calculators, C demos) need a running notebook.
 
