@@ -10,7 +10,7 @@ The final covers **Lecture 14 (paging) and Lectures 15 to 23**: paging and TLBs,
 
 1. Open [`notebooks/00_Final_Exam_Start_Here.ipynb`](notebooks/00_Final_Exam_Start_Here.ipynb). It's the index: a topic map, which quiz questions go with which lecture, and a list of known slide errors.
 2. Work through [`L14`](notebooks/midterm-L01-L14/L14_Segmentation_and_Paging.ipynb) and the lecture notebooks in [`notebooks/final-L15-L23/`](notebooks/final-L15-L23). Each one ends with "Check yourself" questions.
-3. Test yourself with [`Final_Exam_Practice.ipynb`](notebooks/practice/Final_Exam_Practice.ipynb) (Quizzes 7, 8 and 10, plus extra practice and small calculators for address translation and replacement policies).
+3. Test yourself with [`Final_Exam_Practice.ipynb`](notebooks/practice/Final_Exam_Practice.ipynb) (Quizzes 7 to 10, each with a practice version, plus practice quizzes for the lectures no quiz covered and small calculators to check your work).
 4. Drill terms with the flashcards in [`Vocabulary_L01-L23.ipynb`](notebooks/practice/Vocabulary_L01-L23.ipynb).
 5. Skim every quiz question and answer in [`exams/Quizzes.md`](exams/Quizzes.md). It reads fine right on GitHub.
 

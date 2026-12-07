@@ -12,7 +12,7 @@ Every quiz question with its answer and a short explanation. For full explanatio
 | [6](#quiz-6) | Address translation, base and bounds, segmentation | 12–14 |
 | [7](#quiz-7) | Paging: address format, VPN mask and shift, CR3 | 14–15 |
 | [8](#quiz-8) | Multi-level and inverted page tables | 16 |
-| [9](#quiz-9) | *Not available* | |
+| [9](#quiz-9) | Directories, `stat`, open, hard and soft links, file offsets after `fork` | 19–20 |
 | [10](#quiz-10) | File size, allocation, fsck, crash consistency | 19–21 |
 
 ---
@@ -314,7 +314,41 @@ int main() {
 
 ## Quiz 9
 
-*Not available.* For a practice quiz on the material it most likely covered (page faults, page replacement, inodes), see [Final Exam Practice, Practice 9](../notebooks/practice/Final_Exam_Practice.ipynb).
+**9.1** The data block of a directory inode contains ____.
+
+**Answer:** **A list of directory entries**, each pairing a name with an inode number, e.g. `(file.txt, 1234)`, including `.` and `..` (usually also the record length and name length). The files' data and metadata live in their own inodes and blocks.
+
+**9.2** To see the metadata for any file, the system call used is ____.
+
+**Answer:** **`stat()`** (`fstat()` for an open file descriptor, `lstat()` for a symlink itself). It returns the inode's fields: inode number, size, link count, owner, permissions and times.
+
+**9.3** True or false: opening a file to read doesn't result in a write operation to disk.
+
+**Answer:** **False.** `open()` by itself only reads (the inodes and data blocks along the path), but reading the file updates the inode's last-accessed time (atime), and that inode has to be written back to disk.
+
+**9.4** You have a file named `file.txt`. After `ln -s file.txt file1.txt` (soft link), the number of inodes for the two files is ____.
+
+**Answer:** **2.** A soft link is a separate file with its own inode, whose contents are the target's path.
+
+**9.5** Same, but with `ln file.txt file1.txt` (hard link). The number of inodes is ____.
+
+**Answer:** **1.** A hard link is just another directory entry for the same inode; the inode's link count goes from 1 to 2.
+
+**9.6** What does this print?
+
+```c
+int fd = open("file.txt", O_RDONLY);
+assert(fd >= 0);
+int rc = fork();
+if (rc == 0) {
+    rc = lseek(fd, 15, SEEK_SET);
+} else if (rc > 0) {
+    (void) wait(NULL);
+    printf("parent: offset %d\n", (int) lseek(fd, 0, SEEK_CUR));
+}
+```
+
+**Answer:** **`parent: offset 15`.** After `fork`, parent and child descriptors point to the same open file table entry, which holds the offset. The child sets it to 15; the parent waits, then reads the current offset. Only the parent prints.
 
 ---
 
