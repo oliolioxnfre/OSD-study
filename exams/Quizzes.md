@@ -1,6 +1,6 @@
 # CS 416 Quizzes
 
-Every quiz question with its answer and a short explanation. For full explanations and extra practice quizzes, see [`notebooks/Midterm_Practice.ipynb`](../notebooks/Midterm_Practice.ipynb) (Quizzes 1–6) and [`notebooks/Final_Exam_Practice.ipynb`](../notebooks/Final_Exam_Practice.ipynb) (Quizzes 7–10).
+Every quiz question with its answer and a short explanation. For full explanations and extra practice quizzes, see [`notebooks/Midterm_Practice.ipynb`](../notebooks/practice/Midterm_Practice.ipynb) (Quizzes 1–6) and [`notebooks/Final_Exam_Practice.ipynb`](../notebooks/practice/Final_Exam_Practice.ipynb) (Quizzes 7–10).
 
 | Quiz | Topic | Lectures |
 |---|---|---|
@@ -314,7 +314,7 @@ int main() {
 
 ## Quiz 9
 
-*Not available.* For a practice quiz on the material it most likely covered (page faults, page replacement, inodes), see [Final Exam Practice, Practice 9](../notebooks/Final_Exam_Practice.ipynb).
+*Not available.* For a practice quiz on the material it most likely covered (page faults, page replacement, inodes), see [Final Exam Practice, Practice 9](../notebooks/practice/Final_Exam_Practice.ipynb).
 
 ---
 

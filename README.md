@@ -9,20 +9,33 @@ Study notes and practice for **Rutgers CS 416 (Operating Systems Design), Fall 2
 The final covers **Lecture 14 (paging) and Lectures 15 to 23**: paging and TLBs, smaller page tables, swapping and page faults, page replacement, file systems and inodes, directories and allocation, crash consistency and fsck, journaling, and log-structured file systems.
 
 1. Open [`notebooks/00_Final_Exam_Start_Here.ipynb`](notebooks/00_Final_Exam_Start_Here.ipynb). It's the index: a topic map, which quiz questions go with which lecture, and a list of known slide errors.
-2. Work through the lecture notebooks `L14` to `L23`. Each one ends with "Check yourself" questions.
-3. Test yourself with [`notebooks/Final_Exam_Practice.ipynb`](notebooks/Final_Exam_Practice.ipynb) (Quizzes 7, 8 and 10, plus extra practice and small calculators for address translation and replacement policies).
-4. Drill terms with the flashcards in [`notebooks/Vocabulary_L01-L23.ipynb`](notebooks/Vocabulary_L01-L23.ipynb).
+2. Work through [`L14`](notebooks/midterm-L01-L14/L14_Segmentation_and_Paging.ipynb) and the lecture notebooks in [`notebooks/final-L15-L23/`](notebooks/final-L15-L23). Each one ends with "Check yourself" questions.
+3. Test yourself with [`Final_Exam_Practice.ipynb`](notebooks/practice/Final_Exam_Practice.ipynb) (Quizzes 7, 8 and 10, plus extra practice and small calculators for address translation and replacement policies).
+4. Drill terms with the flashcards in [`Vocabulary_L01-L23.ipynb`](notebooks/practice/Vocabulary_L01-L23.ipynb).
 5. Skim every quiz question and answer in [`exams/Quizzes.md`](exams/Quizzes.md). It reads fine right on GitHub.
 
-Reviewing the first half instead? Use [`notebooks/00_Midterm_Exam_Start_Here.ipynb`](notebooks/00_Midterm_Exam_Start_Here.ipynb) (Lectures 1 to 14) and [`notebooks/Midterm_Practice.ipynb`](notebooks/Midterm_Practice.ipynb) (Quizzes 1 to 6).
+Reviewing the first half instead? Use [`notebooks/00_Midterm_Exam_Start_Here.ipynb`](notebooks/00_Midterm_Exam_Start_Here.ipynb) (Lectures 1 to 14) and [`Midterm_Practice.ipynb`](notebooks/practice/Midterm_Practice.ipynb) (Quizzes 1 to 6).
 
 ## 📂 What's in here
 
 | Folder | What you'll find |
 |---|---|
-| [`notebooks/`](notebooks/) | One Jupyter notebook per lecture, with exam-focused explanations, diagrams, worked examples, runnable code, and "Check yourself" questions. Also the two start-here indexes, the midterm and final practice notebooks, and the vocabulary flashcards. |
-| [`lectures/`](lectures/) | The lecture slide PDFs. Each notebook links to its matching slides. |
-| [`exams/`](exams/) | Every quiz question with answers and short explanations (`Quizzes.md`), and the sample midterm with its solution. |
+| [`notebooks/`](notebooks) | Jupyter notebooks with exam-focused explanations, diagrams, worked examples, runnable code, and "Check yourself" questions (layout below). |
+| [`lectures/`](lectures) | The lecture slide PDFs. Each notebook links to its matching slides. |
+| [`exams/`](exams) | Every quiz question with answers and short explanations (`Quizzes.md`), and the sample midterm with its solution. |
+
+### Inside `notebooks/`
+
+```
+notebooks/
+├── 00_Midterm_Exam_Start_Here.ipynb   index for Lectures 1 to 14
+├── 00_Final_Exam_Start_Here.ipynb     index for the final (L14 paging, L15 to L23)
+├── midterm-L01-L14/                   one notebook per lecture, L01 to L14
+├── final-L15-L23/                     one notebook per lecture, L15 to L23
+├── practice/                          Midterm_Practice, Final_Exam_Practice, Vocabulary flashcards
+├── img/                               diagrams used by the notebooks
+└── osd_helpers.py                     helper for the runnable C examples
+```
 
 ### Lecture notebooks
 
@@ -53,7 +66,7 @@ pip install notebook matplotlib
 jupyter notebook notebooks/
 ```
 
-VS Code with the Jupyter extension works too. A few cells compile and run small C programs, so you need `gcc` or `clang` installed (on macOS, `xcode-select --install`). Keep `osd_helpers.py` and `img/` next to the notebooks, since the notebooks load them.
+VS Code with the Jupyter extension works too. A few cells compile and run small C programs, so you need `gcc` or `clang` installed (on macOS, `xcode-select --install`). Keep the folder layout as is: the notebooks load `img/` and `osd_helpers.py` from `notebooks/` and link to the slides in `lectures/`.
 
 ## 🙌 Found a mistake?
 
