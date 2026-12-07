@@ -389,3 +389,173 @@ Question Blank 1 of 1
 16312
 
 Base = 13 KB = 13 × 1024 = 13312. Virtual address 3000 is within the 4096-byte bound, so the physical address is 13312 + 3000 = 16312.
+
+# Quiz 7
+o perform address translation with paging for a 32-bit address space with a 4KB page size, we need to extract the virtual page number (VPN) from the logical address. If we use the formula
+VPN = (VirtualAddress & VPN_MASK) >> SHIFT
+to get the VPN, the value of VPN_MASK is 0x
+Question Blank 1 of 2
+ and the value of SHIFT is 
+Question Blank 2 of 2
+
+VPN_MASK = 0xFFFFF000, SHIFT = 12
+
+A 4 KB page is 2¹² bytes, so the low 12 bits of the address are the page offset. The upper 20 bits are the VPN. The mask keeps those top 20 bits, and shifting right by 12 moves them down into place.
+
+Assume a 16-bit logical address space with a 16-byte page. What are the possible translations for the logical address 0x1504
+
+0x124
+
+0x2304
+
+0x2007
+
+0x10504
+
+0x124, 0x2304, and 0x10504
+
+With a 16-byte page, the offset is the low 4 bits, which is the last hex digit. Paging only changes the page/frame number and leaves the offset alone. The offset of 0x1504 is 0x4, so any valid physical address has to end in 4:
+
+0x124: frame 0x12, offset 4 ✓
+0x2304: frame 0x230, offset 4 ✓
+0x2007: offset 7 ✗
+0x10504: frame 0x1050, offset 4 ✓. This is fine because physical memory can be larger than the 16-bit logical space.
+
+In Intel x86 architecture, the hardware-managed TLB in the MMU handles TLB misses by performing a page table walk. The hardware uses the 
+Question Blank 1 of 1
+ register to determine the location of the current page table
+
+CR3. It's also called the PDBR, the Page Directory Base Register. It holds the physical address of the top-level page table for the current process, and the OS reloads it on every context switch.
+
+Lectures
+Folder
+
+Double check the answers in Lecture 14, 15, 16 You can use pdfgrep if u want. I just installed it
+
+I'll search those lectures for the relevant material.
+
+I checked all three answers against Lectures 14–16, and all three still stand.
+
+VPN_MASK = 0xFFFFF000, SHIFT = 12. Lectures 14 and 15 both have a table showing that a 4 KB page uses a 12-bit offset, which leaves 20 bits for the VPN in a 32-bit address. Lecture 15 works it out as "Bits for vpn = 32 – lg(4KB) = 32 – 12 = 20". The slides don't write out the mask and shift formula. They follow directly from that split: the mask keeps the top 20 bits, and the shift drops the 12 offset bits.
+0x124, 0x2304, 0x10504. Lecture 15 says the offset passes through translation unchanged ("VPN offset → PPN offset"). It also says the virtual and physical address formats don't need the same number of bits, which is why the 17-bit 0x10504 is still a valid answer.
+CR3. Lecture 15 says it outright: "Hardware finds page table base with register (e.g., CR3 on x86)", and the OS swaps that register on a context switch. Lecture 16 adds that x86 uses multi-level page tables "hardware can walk", because on a hardware-handled TLB miss the hardware needs a known structure to walk.
+
+pdfgrep wasn't available in the shell I can run on your computer, so I searched the PDFs with pdftotext instead.
+
+Assume a  32-bit address space with 4KB pages. If we divide the virtual address into the virtual page number and the offset, the number of virtual pages available is 
+Question Blank 1 of 1
+
+2²⁰ = 1,048,576 (about 1 million)
+
+A 4 KB page needs a 12-bit offset, which leaves 32 − 12 = 20 bits for the VPN, so there are 2²⁰ virtual pages. Lecture 15 writes this count as "1 MB" (meaning about 1M entries). If the blank wants a plain number, enter 1048576.
+
+Assume a  32-bit address space with 4KB pages. If we divide the virtual address into the virtual page number and the offset, the number of bits in the Offset is
+
+20 right?
+
+No, the offset is 12 bits. 20 is the number of VPN bits.
+
+The offset has to address every byte inside a 4 KB page, and 4 KB = 2¹² bytes, so it needs 12 bits. That leaves 32 − 12 = 20 bits for the VPN.
+
+
+# Quiz 8
+Assume a 16-bit address space with 128-byte pages and a 4-byte page table entry. In a 2-level paging system, the number of bits in the Page Directory Index of the virtual address is
+Question Blank 1 of 1
+ (answer in decimal number system)
+
+4
+
+Page offset: 128-byte pages = 2⁷, so the offset is 7 bits.
+VPN: 16 − 7 = 9 bits.
+Entries per page-table page: 128 / 4 = 32 = 2⁵, so the page table index is 5 bits.
+Page directory index: 9 − 5 = 4 bits.
+
+Assume a 16-bit address space with 128-byte pages and a 4-byte page table entry. In a 2-level paging system, the number of bits in the page table index of the virtual address is 
+Question Blank 1 of 1
+ (answer in decimal number system)
+
+5
+
+Each page-table page is 128 bytes and each entry is 4 bytes, so one page holds 128 / 4 = 32 = 2⁵ entries. That means the page table index needs 5 bits.
+
+The full 16-bit address breaks down as 4 bits for the directory index, 5 bits for the page table index and 7 bits for the offset.
+
+Assume a 16-bit address space with 256-byte pages. The number of bits in the offset part of the virtual address is 
+Question Blank 1 of 1
+ (answer in decimal number system)
+
+8
+
+256-byte pages = 2⁸ bytes, so the offset needs 8 bits to address every byte in a page.
+
+In a system with 1 MB of physical memory and a 1 KB page size, if translations are maintained in an inverted page table, the number of entries in the page table is 
+Question Blank 1 of 1
+ (answer in decimal number system)
+
+1024
+
+An inverted page table has one entry per physical frame. With 1 MB of memory and 1 KB pages, that's 2²⁰ / 2¹⁰ = 2¹⁰ = 1024 entries.
+
+Assume a 16-bit address space with 256-byte pages and a 4-byte page table entry. In a 2-level paging system, the number of pages needed in the second level to maintain the translations is 
+Question Blank 1 of 1
+ (answer in decimal number system)
+
+4
+
+Offset: 256-byte pages = 2⁸, so the offset is 8 bits, which leaves 16 − 8 = 8 bits of VPN. That means there are 2⁸ = 256 virtual pages to map.
+Entries per page-table page: 256 / 4 = 64.
+Second-level pages needed: 256 / 64 = 4.
+
+# Quiz 9
+
+# Quiz 10
+1
+In a file system with a 4 KB block size and 4-byte pointers, if all disk pointers in the inode are double indirect pointers, the size of the pointer array to support a 16 GB file is
+
+2
+Which of the following allocation strategies causes external fragmentation?
+Indexed allocation
+Extent based allocation
+File allocation table
+Contiguous allocation
+
+3
+When FSCK discovers an inode containing a block pointer that references a block number outside the valid range of the partition, which of the following actions are taken? 
+It wraps the out-of-range pointer around to block number 0
+It reallocates the invalid block number by formatting the partition table
+It clears the invalid block pointer from the inode and adjusts the file's recorded size or block count accordingly
+
+4
+Assume the file system has no recovery logic incorporated. Suppose that, as part of a disk write, 3 blocks are updated: the inode block, the bitmap block, and the data block in the mentioned order. If the system crashes just before updating the data block, which of the following are true about the disk state when it boots up?
+Data block may be rewritten by some other writes
+Data block may leak sensitive data
+Data block hold garbage data
+
+5
+Assume the file system has no recovery logic incorporated. Suppose that, as part of a file write, 3 blocks are updated: the bitmap block, the data block, and the inode block, in the mentioned order. If the system crashes just before updating the inode block, which of the following are true about the disk state when it boots up?
+The file system is in an inconsistent state and the file will not be able accessible to the user
+Data block may be rewritten by some other writes
+The inode will be updated when the system boots up so system will eventually be in a consistent state
+
+1. Answer: 4 pointers, so a 16-byte array
+
+One 4 KB block holds 4 KB ÷ 4 B = 1024 pointers.
+One double indirect pointer covers 1024 × 1024 × 4 KB = 4 GB.
+A 16 GB file needs 16 ÷ 4 = 4 double indirect pointers. At 4 bytes each, the array is 16 bytes.
+
+2. Answer: Contiguous allocation
+Each file has to sit in one continuous run of blocks. Over time, the free space breaks into gaps too small to use. If the question lets you pick more than one, also pick extent-based allocation. Extents are contiguous runs too, so they have the same problem in a milder form. Indexed allocation and FAT don't cause external fragmentation.
+
+3. Answer: It clears the invalid block pointer from the inode and adjusts the file's recorded size or block count
+FSCK can't recover a block that doesn't exist, so it removes the bad pointer and fixes the inode's size or block count to match. The other two options are made up.
+
+4. Answers: "Data block may leak sensitive data" and "Data block hold garbage data"
+The inode and bitmap were written, so the inode points to the block and the bitmap marks it as allocated. The metadata is consistent. But the new data never got written, so the block still holds whatever was there before. That could be old contents from a deleted file, which could be someone else's sensitive data.
+
+"May be rewritten by some other writes" is false. The bitmap marks the block as allocated, so nothing else will be given that block.
+
+5. Answer: "The file system is in an inconsistent state and the file will not be accessible to the user"
+The bitmap says the block is allocated, but no inode points to it. That's an inconsistency, and the block is lost (a space leak). The user can't reach the new data.
+
+"May be rewritten by other writes" is false, for the same reason as in Q4: the bitmap marks the block as in use.
+"The inode will be updated at boot" is false. The question says there's no recovery logic, so nothing will fix it.
