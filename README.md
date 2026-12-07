@@ -68,8 +68,8 @@ jupyter notebook notebooks/
 
 VS Code with the Jupyter extension works too. A few cells compile and run small C programs, so you need `gcc` or `clang` installed (on macOS, `xcode-select --install`). Keep the folder layout as is: the notebooks load `img/` and `osd_helpers.py` from `notebooks/` and link to the slides in `lectures/`.
 
-## 🙌 Found a mistake?
+## Found a mistake?
 
 Open an issue or a pull request. Corrections to the notes, and to the slide errors listed in the final index, are very welcome.
 
-Good luck on the final! 🍀
+Good luck on the final! 
