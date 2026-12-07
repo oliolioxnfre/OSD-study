@@ -349,3 +349,4 @@ int main() {
 - The inode will be updated at boot, so the FS will eventually be consistent
 
 **Answer:** Only the first. The bitmap says the block is used, but no inode points to it: an inconsistency, and a leaked block. It can't be rewritten, because the bitmap marks it allocated. And with no recovery logic, nothing fixes the inode.
+
