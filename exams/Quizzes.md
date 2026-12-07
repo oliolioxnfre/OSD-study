@@ -156,7 +156,7 @@ C	4	3
 - 30
 - My answer: 5 (marked incorrect, then regraded to full credit)
 - Posted answer: 20
-- Note: A actually runs 3 times in the 12-slice cycle that ends at T = 240, so no option is correct. 20 is A's stride (600 / 30); 5 is how many times C runs. See Notebooks/Quizzes_1-6_Practice.ipynb.
+- Note: A actually runs 3 times in the 12-slice cycle that ends at T = 240, so no option is correct. 20 is A's stride (600 / 30); 5 is how many times C runs. See notebooks/Midterm_Practice.ipynb.
 
 ## Quiz 4
 - Assume we have 3 threads, T1, T2, and T3, with the same arrival time t=0.  The scheduling policy is priority-based. Priority order is T1 > T2 > T3. T1 runs the function func1, T2 runs the function func2, and T3 runs the function func3. 
