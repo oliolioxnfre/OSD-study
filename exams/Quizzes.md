@@ -1,6 +1,6 @@
 # CS 416 Quizzes
 
-Every quiz question with its answer and a short explanation. For full explanations and extra practice quizzes, see [`notebooks/Midterm_Practice.ipynb`](../notebooks/practice/Midterm_Practice.ipynb) (Quizzes 1–6) and [`notebooks/Final_Exam_Practice.ipynb`](../notebooks/practice/Final_Exam_Practice.ipynb) (Quizzes 7–10).
+Every quiz question with its answer and a short explanation. For full explanations and extra practice quizzes, see [`notebooks/Midterm_Practice.ipynb`](../notebooks/practice/Midterm_Practice.ipynb) (Quizzes 1–6) and [`notebooks/Final_Exam_Practice.ipynb`](../notebooks/practice/Final_Exam_Practice.ipynb) (Quizzes 7–11, plus the [Spring 24 sample final](../notebooks/practice/Final_Exam_Practice.ipynb#sample-final) worked in full).
 
 | Quiz | Topic | Lectures |
 |---|---|---|
@@ -14,6 +14,7 @@ Every quiz question with its answer and a short explanation. For full explanatio
 | [8](#quiz-8) | Multi-level and inverted page tables | 16 |
 | [9](#quiz-9) | Directories, `stat`, open, hard and soft links, file offsets after `fork` | 19–20 |
 | [10](#quiz-10) | File size, allocation, fsck, crash consistency | 19–21 |
+| [11](#quiz-11) | Journaling write order, checkpointing, barriers, revoke records; LFS | 22–23 |
 
 ---
 
@@ -384,3 +385,33 @@ if (rc == 0) {
 
 **Answer:** Only the first. The bitmap says the block is used, but no inode points to it: an inconsistency, and a leaked block. It can't be rewritten, because the bitmap marks it allocated. And with no recovery logic, nothing fixes the inode.
 
+---
+
+## Quiz 11
+
+> Answers checked against the Lecture 22 and 23 slides and OSTEP chapters 42–43 (the revoke record is from OSTEP §42.3, not the slides).
+
+**11.1** If Write(X) is the completion time of writing X, which write orders guarantee correct recovery in **metadata journaling**?
+- Write(TxB) < Write(Journal_metadata) < Write(TxE) < Write(Data)
+- **Write(Data) < Write(TxB) < Write(Journal_metadata) < Write(TxE)**
+- **Write(TxB) < Write(Data) < Write(Journal_metadata) < Write(TxE)**
+- **Write(TxB) < Write(Journal_metadata) < Write(Data) < Write(TxE)**
+
+**Answer:** The last three. In ordered metadata journaling the data block (written in place, not journaled) must finish **before the commit block TxE**, as must TxB and the journal metadata; the data may finish before, between or after them. The first order is unordered (writeback) mode: a crash after TxE but before the data write leaves the replayed inode pointing to garbage. The slides draw the data write first; OSTEP says it can overlap TxB and the metadata.
+
+**11.2** Writing the pending metadata and data updates from the journal to their final locations in the file system is called ____.
+
+**Answer:** **Checkpointing.** ("The writing of the actual data (in place) is called checkpoint.") Not to be confused with the journal write, the commit (TxE), freeing, or crash recovery (replay).
+
+**11.3** In LFS, which structures change their physical location on disk whenever a file is modified?
+- **Data blocks** · **inode** · **inode map** · Checkpoint region
+
+**Answer:** Data blocks, inode and inode map. LFS never overwrites in place: the new data, the updated inode (new pointers) and the updated imap piece (the inode's new address) all go to the end of the log. The checkpoint region stays at a fixed location (two copies, one at each end of the disk) and is only updated in place, periodically (about every 30 s), to point to the latest imap pieces.
+
+**11.4** To enforce the ordering of writes to the disk, the file system adds a ____ within the journal before the transaction commit block.
+
+**Answer:** **Write barrier** (disk barrier, implemented with a disk cache flush). It guarantees the journal entries are durable before TxE is written. A checksum in the commit block is what lets you drop this barrier.
+
+**11.5** To prevent overwriting a reused block (freed by deleting a file or directory) during crash recovery, ext3 adds a new type of record called a ____ record.
+
+**Answer:** **Revoke.** A deleted directory's block may have been journaled (directories are metadata) and then reused for a new file's unjournaled data; replaying the old copy would overwrite it. Deleting writes a revoke record, and recovery first scans for revoke records and never replays revoked blocks.
